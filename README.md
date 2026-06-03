@@ -1,61 +1,73 @@
-# AI Video Studio — Marketing Site
+# Kramik — Marketing Site
 
-Landing site for AI Video Studio. Single-page Next.js + Tailwind. Deploys to Vercel.
+Landing site for [Kramik](https://kramik.ai). Single-page Next.js 15 + Tailwind CSS. Deploys to Vercel.
 
 ## What's here
 
-- `app/page.tsx` — single landing page that composes 7 sections
-- `components/` — Hero, ProductTwoPanel, HowItWorks, WhyUs, Architecture, UseCases, DemoCTA, Footer
-- `tailwind.config.ts` — brand palette mirrored from the product app
-- `app/globals.css` — utility components (`.card`, `.btn-primary`, etc.)
+| Path | Purpose |
+|---|---|
+| `app/page.tsx` | Single landing page — all sections inline |
+| `app/layout.tsx` | Root layout, metadata, OpenGraph |
+| `app/icon.svg` | Favicon — Kramik K-Flow icon |
+| `app/globals.css` | Utility classes (`.btn-primary`, `.card-elevated`, etc.) |
+| `tailwind.config.ts` | Brand color palette |
+| `public/kramik-logo.svg` | Full logo — light version |
+| `public/kramik-logo-dark.svg` | Full logo — dark version |
+| `public/kramik-icon.svg` | Icon only |
+| `kramik-logo-showcase.html` | Brand guide — open in browser |
+
+## Page sections
+
+1. **Nav** — sticky header with logo and section links
+2. **Hero** — headline, subheading, live player mock, censorship events panel
+3. **Live Censorship** — dark cinematic section, decision log mock
+4. **Subtitle Studio** — drama player mock, QC editor, language cards
+5. **How It Works** — 5-step pipeline
+6. **Stats** — 4 key metrics
+7. **Architecture** — 10 component tiles
+8. **Use Cases** — News, Drama/VOD, OTT
+9. **CTA** — demo request section
+10. **Footer** — logo + branding
 
 ## Run locally
 
 ```bash
 npm install
 npm run dev
-# → open http://localhost:3000
+# → http://localhost:3000
 ```
 
 ## Deploy to Vercel
 
 ```bash
 npx vercel --prod
-# or push to a GitHub repo and import on vercel.com
+# or push to GitHub and import on vercel.com
 ```
 
 The site is fully static — Vercel free tier covers everything.
 
-## Things to fill in before launch
+## Still to do before launch
 
-- [ ] **Hero copy**: tighten the headline if needed (`components/Hero.tsx`)
-- [ ] **Email**: replace `hello@aivideostudio.ai` everywhere (`DemoCTA.tsx`, `Footer.tsx`)
-- [ ] **Calendly link**: real "Book 30 min" URL in `DemoCTA.tsx`
-- [ ] **Architecture diagram**: export `live_censorship_architecture.drawio` from the product repo to PNG, save as `public/diagrams/architecture.png`, swap the placeholder in `Architecture.tsx`
-- [ ] **Screenshots**: capture the QC editor + Library views from the product, save under `public/screenshots/`, embed in the relevant sections
-- [ ] **OG image**: design `public/og-image.png` (1200×630) for social previews
-- [ ] **Favicon**: drop `app/icon.png` or `app/favicon.ico`
-- [ ] **LinkedIn URL** in footer
-- [ ] **Privacy + Terms**: short pages or scrub the links from the footer
+- [ ] **Contact email** — replace `hello@kramik.ai` with real address
+- [ ] **Calendly link** — add real booking URL to CTA section
+- [ ] **LinkedIn URL** — add to footer
+- [ ] **Privacy & Terms** — create pages or remove footer links
+- [ ] **OG image** — design `public/og-image.png` (1200×630) for social previews
+- [ ] **Screenshots** — add real product screenshots to `public/screenshots/`
+- [ ] **Architecture diagram** — export from drawio to `public/diagrams/architecture.png`
+
+## Brand colors
+
+| Token | Hex | Usage |
+|---|---|---|
+| `sunrise` | `#ea580c` | Primary — buttons, accents |
+| `sunrise-deep` | `#c2410c` | Hover states, dark accents |
+| `coral` | `#fb923c` | Gradient end, highlights |
+| `mint` | `#10b981` | Positive indicators |
+| `ink` | `#1a0510` | Body text, dark backgrounds |
+| `cream` | `#fff7f0` | Light backgrounds |
+| `mist` | `#fff1e6` | Section backgrounds |
 
 ## Domain
 
-Recommended: `aivideostudio.ai` or `aivideostudio.dev`. Configure on Vercel → Settings → Domains.
-
-## Brand colors (from product Tailwind config)
-
-| Token | Hex |
-|---|---|
-| `sunrise` | `#2563eb` (primary blue) |
-| `coral`   | `#ea580c` |
-| `mint`    | `#10b981` |
-| `violet`  | `#7c3aed` |
-| `ink`     | `#0f1629` (body text) |
-| `panel`   | `#eef4fd` (page background) |
-| `mist`    | `#dde8f8` |
-
-## Adding a new section
-
-1. Drop a new component in `components/SomeSection.tsx`
-2. Import + render it in `app/page.tsx`
-3. Use existing utility classes (`container-narrow`, `.card`, `.pill`)
+Configure on Vercel → Settings → Domains → `kramik.ai`
