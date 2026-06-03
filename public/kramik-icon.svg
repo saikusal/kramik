@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56" role="img" aria-label="Kramik icon">
+  <defs>
+    <linearGradient id="kGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#fb923c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Vertical stroke -->
+  <line x1="13" y1="7" x2="13" y2="49"
+        stroke="url(#kGrad)" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Upper arm – fluid bezier -->
+  <path d="M 13 28 C 21 28 31 17 44 8"
+        stroke="url(#kGrad)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Lower arm – fluid bezier -->
+  <path d="M 13 28 C 21 28 31 39 44 50"
+        stroke="url(#kGrad)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+
+  <!-- Pipeline nodes: midpoints of each arm -->
+  <circle cx="26" cy="21" r="4"   fill="#ea580c"/>
+  <circle cx="26" cy="35" r="4"   fill="#ea580c"/>
+
+  <!-- Terminal nodes -->
+  <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+  <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+
+  <!-- Junction node -->
+  <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+</svg>

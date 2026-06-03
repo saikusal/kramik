@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kramik — Logo & Brand Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --sunrise:      #ea580c;
+      --sunrise-deep: #c2410c;
+      --sunrise-dark: #9a3412;
+      --coral:        #fb923c;
+      --ink:          #1a0510;
+      --ink-muted:    #4b3040;
+      --cream:        #fff7f0;
+      --mist:         #fff1e6;
+      --border:       #ede0d8;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #faf5f2;
+      color: var(--ink);
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      background: var(--ink);
+      padding: 64px 72px 56px;
+    }
+    .page-header .eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--sunrise); margin-bottom: 20px;
+    }
+    .page-header h1 {
+      font-size: 48px; font-weight: 900; color: var(--cream);
+      letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 14px;
+    }
+    .page-header p {
+      font-size: 16px; color: #a07080; max-width: 480px; line-height: 1.6;
+    }
+
+    /* ── Content ── */
+    .content { max-width: 1080px; margin: 0 auto; padding: 64px 72px 100px; }
+
+    /* Section label */
+    .section-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #b08070; margin-bottom: 24px;
+    }
+
+    hr.divider {
+      border: none; border-top: 1px solid var(--border); margin: 56px 0;
+    }
+
+    /* ── Logo rows ── */
+    .logo-row {
+      display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 16px;
+    }
+
+    .logo-box {
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 16px; padding: 40px 48px;
+      flex: 1; min-width: 260px;
+    }
+    .logo-box.on-light  { background: #ffffff; border: 1px solid var(--border); }
+    .logo-box.on-cream  { background: var(--cream); border: 1px solid var(--border); }
+    .logo-box.on-dark   { background: var(--ink); }
+    .logo-box.on-orange { background: var(--sunrise); }
+    .logo-box.on-deep   { background: #0f0208; }
+
+    /* ── Inline SVG logo (rendered by the browser with Inter) ── */
+    .logo-full { display: flex; align-items: center; gap: 16px; }
+    .logo-full .wordmark {
+      font-size: 28px; font-weight: 900;
+      letter-spacing: -1px; line-height: 1;
+    }
+    .logo-full .wordmark.dark  { color: var(--ink); }
+    .logo-full .wordmark.light { color: var(--cream); }
+    .logo-full .wordmark.orange-text { color: #fff7f0; }
+
+    .logo-divider {
+      width: 1px; height: 36px; background: #d0c0b8;
+      margin: 0 2px; flex-shrink: 0;
+    }
+    .logo-divider.dark-sep { background: #2e1020; }
+
+    /* Icon SVG — inline, reusable */
+    .k-icon { flex-shrink: 0; }
+
+    /* ── Icon sizes ── */
+    .size-row {
+      display: flex; gap: 32px; align-items: flex-end; flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .size-item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .size-item .size-label {
+      font-size: 11px; font-weight: 600; color: #a07070; letter-spacing: 0.05em;
+    }
+    .size-bg {
+      background: #ffffff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Palette ── */
+    .palette { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 0; }
+    .swatch-card {
+      flex: 1; min-width: 140px;
+      border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .swatch-color { height: 80px; }
+    .swatch-info { background: white; padding: 14px 16px; }
+    .swatch-name  { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+    .swatch-hex   { font-size: 12px; font-weight: 500; color: #907070; font-family: 'JetBrains Mono', monospace, serif; }
+
+    /* ── Typography ── */
+    .type-row { display: flex; flex-direction: column; gap: 20px; }
+    .type-specimen { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; }
+    .type-meta { font-size: 11px; font-weight: 600; color: #b08070; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+
+    /* ── Do / Don't ── */
+    .rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .rule-card  { border-radius: 12px; padding: 24px; }
+    .rule-card.do   { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .rule-card.dont { background: #fff1f2; border: 1px solid #fecdd3; }
+    .rule-badge {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      border-radius: 4px; padding: 3px 8px; margin-bottom: 12px;
+    }
+    .rule-card.do   .rule-badge { background: #dcfce7; color: #166534; }
+    .rule-card.dont .rule-badge { background: #ffe4e6; color: #9f1239; }
+    .rule-card ul { list-style: none; padding: 0; }
+    .rule-card ul li {
+      font-size: 13px; color: var(--ink-muted); padding: 5px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.05); line-height: 1.5;
+    }
+    .rule-card ul li:last-child { border-bottom: none; }
+    .rule-card ul li::before { content: ''; margin-right: 8px; }
+    .rule-card.do   ul li::before { content: '✓ '; color: #16a34a; font-weight: 700; }
+    .rule-card.dont ul li::before { content: '✗ '; color: #e11d48; font-weight: 700; }
+
+    /* ── Download strip ── */
+    .download-strip {
+      background: var(--ink); border-radius: 16px;
+      padding: 36px 40px; display: flex;
+      align-items: center; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+    }
+    .download-strip h3 { font-size: 18px; font-weight: 800; color: var(--cream); margin-bottom: 4px; }
+    .download-strip p  { font-size: 13px; color: #a07080; }
+    .download-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .dl-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: opacity 0.15s;
+    }
+    .dl-btn:hover { opacity: 0.85; }
+    .dl-btn.primary { background: var(--sunrise); color: white; }
+    .dl-btn.ghost   { border: 1px solid #3d1a28; color: #d0a0b0; background: transparent; }
+  </style>
+</head>
+<body>
+
+<!-- ─────────────────────────────────────── PAGE HEADER -->
+<div class="page-header">
+  <p class="eyebrow">Brand Identity</p>
+  <h1>Kramik</h1>
+  <p>Broadcast-grade AI for live censorship and multilingual subtitle automation — on your own GPU.</p>
+</div>
+
+<div class="content">
+
+  <!-- ─────────────────────────── LOGO: FULL LOCKUP -->
+  <p class="section-label">01 — Primary Logo</p>
+
+  <div class="logo-row">
+
+    <!-- Light -->
+    <div class="logo-box on-light">
+      <div class="logo-full">
+        <!-- K Icon -->
+        <svg class="k-icon" width="52" height="52" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gL" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#c2410c"/>
+              <stop offset="55%"  stop-color="#ea580c"/>
+              <stop offset="100%" stop-color="#fb923c"/>
+            </linearGradient>
+          </defs>
+          <line x1="13" y1="7"  x2="13" y2="49" stroke="url(#gL)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="url(#gL)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="url(#gL)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="21" r="4"   fill="#ea580c"/>
+          <circle cx="26" cy="35" r="4"   fill="#ea580c"/>
+          <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+          <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+          <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+        </svg>
+        <div class="logo-divider"></div>
+        <span class="wordmark dark">kramik</span>
+      </div>
+    </div>
+
+    <!-- Dark -->
+    <div class="logo-box on-dark">
+      <div class="logo-full">
+        <svg class="k-icon" width="52" height="52" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gD" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%"   stop-color="#c2410c"/>
+              <stop offset="55%"  stop-color="#ea580c"/>
+              <stop offset="100%" stop-color="#fb923c"/>
+            </linearGradient>
+          </defs>
+          <line x1="13" y1="7"  x2="13" y2="49" stroke="url(#gD)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="url(#gD)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="url(#gD)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="21" r="4"   fill="#ea580c"/>
+          <circle cx="26" cy="35" r="4"   fill="#ea580c"/>
+          <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+          <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+          <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+        </svg>
+        <div class="logo-divider dark-sep"></div>
+        <span class="wordmark light">kramik</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cream + Orange -->
+  <div class="logo-row">
+    <div class="logo-box on-cream">
+      <div class="logo-full">
+        <svg class="k-icon" width="48" height="48" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gC" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c2410c"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fb923c"/>
+          </linearGradient></defs>
+          <line x1="13" y1="7" x2="13" y2="49" stroke="url(#gC)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="url(#gC)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="url(#gC)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="21" r="4" fill="#ea580c"/>
+          <circle cx="26" cy="35" r="4" fill="#ea580c"/>
+          <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+          <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+          <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+        </svg>
+        <div class="logo-divider"></div>
+        <span class="wordmark dark">kramik</span>
+      </div>
+    </div>
+
+    <div class="logo-box on-orange">
+      <div class="logo-full">
+        <svg class="k-icon" width="48" height="48" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <line x1="13" y1="7"  x2="13" y2="49" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-opacity="0.95"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="white" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-opacity="0.95"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="white" stroke-width="6.5" fill="none" stroke-linecap="round" stroke-opacity="0.95"/>
+          <circle cx="26" cy="21" r="4"   fill="white" fill-opacity="0.7"/>
+          <circle cx="26" cy="35" r="4"   fill="white" fill-opacity="0.7"/>
+          <circle cx="44" cy="8"  r="5.5" fill="white"/>
+          <circle cx="44" cy="50" r="5.5" fill="white"/>
+          <circle cx="13" cy="28" r="3.5" fill="white" fill-opacity="0.5"/>
+        </svg>
+        <div style="width:1px;height:36px;background:rgba(255,255,255,0.25);margin:0 2px;flex-shrink:0;"></div>
+        <span class="wordmark orange-text">kramik</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─────────────────────────── ICON ONLY -->
+  <p class="section-label">02 — Icon Mark</p>
+
+  <div class="size-row">
+
+    <div class="size-item">
+      <div class="size-bg" style="padding:28px;">
+        <svg width="80" height="80" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gi80" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c2410c"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fb923c"/>
+          </linearGradient></defs>
+          <line x1="13" y1="7" x2="13" y2="49" stroke="url(#gi80)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="url(#gi80)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="url(#gi80)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="21" r="4" fill="#ea580c"/>
+          <circle cx="26" cy="35" r="4" fill="#ea580c"/>
+          <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+          <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+          <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+        </svg>
+      </div>
+      <span class="size-label">80 px</span>
+    </div>
+
+    <div class="size-item">
+      <div class="size-bg">
+        <svg width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gi56" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c2410c"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fb923c"/>
+          </linearGradient></defs>
+          <line x1="13" y1="7" x2="13" y2="49" stroke="url(#gi56)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="url(#gi56)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="url(#gi56)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="21" r="4" fill="#ea580c"/>
+          <circle cx="26" cy="35" r="4" fill="#ea580c"/>
+          <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+          <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+          <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+        </svg>
+      </div>
+      <span class="size-label">56 px</span>
+    </div>
+
+    <div class="size-item">
+      <div class="size-bg">
+        <svg width="36" height="36" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gi36" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c2410c"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fb923c"/>
+          </linearGradient></defs>
+          <line x1="13" y1="7" x2="13" y2="49" stroke="url(#gi36)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="url(#gi36)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="url(#gi36)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="21" r="4" fill="#ea580c"/>
+          <circle cx="26" cy="35" r="4" fill="#ea580c"/>
+          <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+          <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+          <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+        </svg>
+      </div>
+      <span class="size-label">36 px</span>
+    </div>
+
+    <div class="size-item">
+      <div class="size-bg">
+        <svg width="24" height="24" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="gi24" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c2410c"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fb923c"/>
+          </linearGradient></defs>
+          <line x1="13" y1="7" x2="13" y2="49" stroke="url(#gi24)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="url(#gi24)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="url(#gi24)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="21" r="4" fill="#ea580c"/>
+          <circle cx="26" cy="35" r="4" fill="#ea580c"/>
+          <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+          <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+          <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+        </svg>
+      </div>
+      <span class="size-label">24 px</span>
+    </div>
+
+    <!-- Dark background version -->
+    <div class="size-item">
+      <div class="size-bg" style="background:#1a0510; border-color:#3d1a28; padding:20px;">
+        <svg width="56" height="56" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="giDk" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#c2410c"/><stop offset="55%" stop-color="#ea580c"/><stop offset="100%" stop-color="#fb923c"/>
+          </linearGradient></defs>
+          <line x1="13" y1="7" x2="13" y2="49" stroke="url(#giDk)" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 17 44 8"  stroke="url(#giDk)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M 13 28 C 21 28 31 39 44 50" stroke="url(#giDk)" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="26" cy="21" r="4" fill="#ea580c"/>
+          <circle cx="26" cy="35" r="4" fill="#ea580c"/>
+          <circle cx="44" cy="8"  r="5.5" fill="#fb923c"/>
+          <circle cx="44" cy="50" r="5.5" fill="#fb923c"/>
+          <circle cx="13" cy="28" r="3.5" fill="#c2410c"/>
+        </svg>
+      </div>
+      <span class="size-label">On dark</span>
+    </div>
+
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─────────────────────────── PALETTE -->
+  <p class="section-label">03 — Color Palette</p>
+
+  <div class="palette">
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#ea580c;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Sunrise</div>
+        <div class="swatch-hex">#ea580c</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#c2410c;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Sunrise Deep</div>
+        <div class="swatch-hex">#c2410c</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#fb923c;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Coral</div>
+        <div class="swatch-hex">#fb923c</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#1a0510;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Ink</div>
+        <div class="swatch-hex">#1a0510</div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-color" style="background:#fff7f0; border-bottom:1px solid #ede0d8;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Cream</div>
+        <div class="swatch-hex">#fff7f0</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─────────────────────────── TYPOGRAPHY -->
+  <p class="section-label">04 — Typography</p>
+
+  <div class="type-row">
+    <div class="type-specimen">
+      <div class="type-meta">Wordmark — Inter 900, -1px tracking, lowercase</div>
+      <span style="font-size:40px;font-weight:900;letter-spacing:-1.5px;color:#1a0510;">kramik</span>
+    </div>
+    <div class="type-specimen">
+      <div class="type-meta">Tagline — Inter 500, neutral</div>
+      <span style="font-size:18px;font-weight:500;color:#4b3040;letter-spacing:-0.2px;">Broadcast-grade AI. On your own GPU.</span>
+    </div>
+    <div class="type-specimen" style="background:#1a0510;">
+      <div class="type-meta" style="color:#6b4050;">Reversed — on dark</div>
+      <span style="font-size:40px;font-weight:900;letter-spacing:-1.5px;color:#fff7f0;">kramik</span>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─────────────────────────── DO / DON'T -->
+  <p class="section-label">05 — Usage Guidelines</p>
+
+  <div class="rule-grid">
+    <div class="rule-card do">
+      <span class="rule-badge">Do</span>
+      <ul>
+        <li>Use the full lockup (icon + wordmark) as the primary logo</li>
+        <li>Use the icon mark alone when space is tight (favicons, app icons)</li>
+        <li>Place on white, cream, dark ink, or brand orange backgrounds</li>
+        <li>Maintain clear space equal to the height of the "k" around the logo</li>
+        <li>Use the dark version on all dark or video backgrounds</li>
+      </ul>
+    </div>
+    <div class="rule-card dont">
+      <span class="rule-badge">Don't</span>
+      <ul>
+        <li>Don't stretch or distort the logo proportions</li>
+        <li>Don't use the wordmark without the icon in primary contexts</li>
+        <li>Don't place on busy photographic backgrounds without a backing</li>
+        <li>Don't recolour the icon — use only the approved gradient or all-white</li>
+        <li>Don't use the logo below 24 px in height</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider"/>
+
+  <!-- ─────────────────────────── DOWNLOAD -->
+  <div class="download-strip">
+    <div>
+      <h3>Logo Files</h3>
+      <p>SVG files are in <code style="color:#fb923c;font-size:12px;">public/</code> — use them directly in the Next.js site.</p>
+    </div>
+    <div class="download-btns">
+      <a href="/kramik-logo.svg"      class="dl-btn primary" download>↓ Logo SVG (light)</a>
+      <a href="/kramik-logo-dark.svg" class="dl-btn ghost"   download>↓ Logo SVG (dark)</a>
+      <a href="/kramik-icon.svg"      class="dl-btn ghost"   download>↓ Icon SVG</a>
+    </div>
+  </div>
+
+</div><!-- /content -->
+</body>
+</html>
